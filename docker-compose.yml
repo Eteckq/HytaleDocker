@@ -1,20 +1,15 @@
-version: '3.8'
-
 services:
-  hytale-server:
+  hytale:
     build: .
     ports:
-      - "5520:5520/tcp"
-      - "5520:5520/udp"
+      - "5520:5520/udp"   # jeu (QUIC)
+      - "8080:8080/tcp"   # panel admin
+    environment:
+      PANEL_PASSWORD: ${PANEL_PASSWORD:-changeme}
+      JAVA_OPTS: ${JAVA_OPTS:--Xms2G -Xmx6G}
+      PATCHLINE: ${PATCHLINE:-release}
+      AUTO_START: ${AUTO_START:-true}
+      AUTO_UPDATE: ${AUTO_UPDATE:-false}
     volumes:
-      - ../data:/hytale/
-    stdin_open: true
-    tty: true
+      - ../data:/hytale
     restart: unless-stopped
-    networks:
-      - hytale-network
-
-networks:
-  hytale-network:
-    driver: bridge
-

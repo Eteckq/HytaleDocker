@@ -1,5 +1,5 @@
-# Données du serveur
 data/
-
-# Credentials et tokens
+bin/
+server.log
+node_modules/
 .hytale-downloader-credentials.json
